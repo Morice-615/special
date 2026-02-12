@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>送给你的祝福</title>
+    <style>
+        /* 这里是样式表，控制方框长什么样 */
+        body {
+            margin: 0;
+            overflow: hidden; /* 防止出现滚动条 */
+            background-color: #f0f2f5; /* 背景颜色，淡灰色 */
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .blessing-box {
+            position: absolute;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+            font-size: 16px;
+            color: #333;
+            white-space: nowrap; /* 文字不换行 */
+            transition: transform 0.3s ease; /* 动画平滑过渡 */
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 弹出效果 */
+            user-select: none;
+            z-index: 10;
+        }
+
+        /* 弹出动画：从缩小的状态变大 */
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* 底部开始按钮的样式 */
+        #start-btn {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 40px;
+            font-size: 18px;
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 这里的按钮是为了解决微信/浏览器自动播放限制，必须用户点一下才开始弹出 -->
+    <button id="start-btn">点击开启惊喜</button>
+
+    <script>
+        // 【新手修改区】：在这里更换你的祝福语
+        const blessings = [
+            "天天开心！", "万事如意！", "心想事成！", "好运连连！",
+            "身体健康！", "财源滚滚！", "锦绣前程！", "顺风顺水！",
+            "笑容常在！", "平安喜乐！", "暴富！", "早睡早起！",
+            "不劳而获（嘿嘿）", "永远年轻！", "所有的努力都有回报！",
+            "你最棒了！", "你是最可爱的！", "眼里有光！", "心中有爱！"
+        ];
+
+        const colors = ['#ff6b81', '#70a1ff', '#7bed9f', '#eccc68', '#ffa502', '#ff4757'];
+
+        const startBtn = document.getElementById('start-btn');
+        let count = 0; // 记录弹窗数量
+        const maxCount = 50; // 【新手修改区】：最多弹出多少个方框
+
+        startBtn.onclick = function() {
+            startBtn.style.display = 'none'; // 点击后隐藏按钮
+            
+            // 设置一个定时器，每隔 300 毫秒（0.3秒）弹出一个
+            const timer = setInterval(() => {
+                if (count >= maxCount) {
+                    clearInterval(timer); // 达到最大数量后停止弹出
+                    return;
+                }
+                createBlessing();
+                count++;
+            }, 300); // 如果想弹快点，把300改小
+        };
+
+        function createBlessing() {
+            const box = document.createElement('div');
+            box.className = 'blessing-box';
+            
+            // 随机选一条祝福语
+            box.innerText = blessings[Math.floor(Math.random() * blessings.length)];
+            
+            // 随机位置（保留边距，防止超出屏幕）
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 80);
+            
+            // 随机文字颜色
+            box.style.color = colors[Math.floor(Math.random() * colors.length)];
+            box.style.left = x + 'px';
+            box.style.top = y + 'px';
+            
+            // 增加层级，让后出来的挡住先出来的
+            box.style.zIndex = count + 10;
+
+            document.body.appendChild(box);
+        }
+    </script>
+</body>
+</html>
